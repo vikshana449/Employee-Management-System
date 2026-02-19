@@ -1,0 +1,14 @@
+{%extends 'app1/home.html'%}
+
+{% block body_block %}
+<center>
+    <div class="employeeform">
+   <h2>EMPLOYEE FORM</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ f.as_p }}
+        <button type="submit">submit</button>
+    </form>
+    </div>
+</center>
+{%endblock%}

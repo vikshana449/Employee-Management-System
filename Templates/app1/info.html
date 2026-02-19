@@ -1,0 +1,16 @@
+{%extends 'app1/home.html'%}
+
+{% block body_block %}
+  <body class="bg1">
+  <div class="info">
+  <h1><button class="ele1"><a href="/employee/">EMPLOYEE</a> </button></h1>
+     <h1><button class="ele2"><a href="/data/">VIEW EMP DATA</a></button></h1>
+      <h1><button class="ele3"><a href="/news/">ADD LATEST NEWS</a></button></h1>
+       <h1><button class="ele4"><a href="/holiday/">ADD CALANDER</a></button></h1>
+       <form method="post" action="/accounts/logout/" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit" style="width: 100px;height: 50px;">Logout</button>
+    </form>
+       </div>
+  </body>
+{%endblock%}

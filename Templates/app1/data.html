@@ -1,0 +1,38 @@
+{%extends 'app1/home.html'%}
+
+{% block body_block %}
+<div class = "table"> 
+    <h2>EMPLOYEE DATA</h2>
+     <table border="2" class="line">
+          <tr>
+                <th>EMP ID</th>
+                <th>EMP NAME</th>
+                <th>DESIGNATION</th>
+                <th>DATE OF JOINING</th>
+                <th>DEPARTMENT</th>
+                <th>SALARY PACKAGE</th>
+                <th>EXPERIENCE</th>
+                <th>HR SECTION</th>
+          </tr>
+          {% for i in d %}
+          <tr>
+                <td>{{i.empid}}</td>
+                <td>{{i.empname}}</td>
+                <td>{{i.designation}}</td>
+                <td>{{i.dateofjoining}}</td>
+                <td>{{i.department}}</td>
+                <td>{{i.salarypackage}}</td>
+                <td>{{i.experience}}</td>
+                <td> 
+                  <a href="/update/{{ i.id }}/"><button>update</button></a>
+                  <a href="/delete/{{ i.id }}/"><button>delete</button></a>
+                </td>
+          </tr>
+          {% endfor %}
+     </table>   
+     <h3><button style="width: 30%;"><a href="/download/">download data</a></button></h3>
+     <h3><button style="width: 30%;"><a href="/employee/">add employee</a> </button></h3>
+     <h3><button style="width: 30%;"><a href="/info/">back to hr manager</a></button></h3>
+</div>
+    
+{%endblock%}
